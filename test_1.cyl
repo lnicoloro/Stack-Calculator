@@ -1,0 +1,64 @@
+%%% test_1.cyl
+%%% Louis Nicoloro
+%%% April 2, 2025
+%%%
+%%% Tests for CalcYouLater:
+%%%     Nested quit in exec/if
+%%%     Contiues accepting input
+%%%
+%%% Assumes an empty stack
+%%%
+
+
+exec                % Error
+
+1
+#t
++                  % Error
+
+{1}                % Unimplimented
+
+5
+dup
+==
+{ 1 }
+{ 100 }
+if                 
+print              % Correct Output
+
+{
+#f
+{ 1 3 + }
+{ five }
+if
+}
+exec               % Unimplimented
+
+{ 5 dup * }
+exec
+5
++                  
+print              % Correct Output
+
+{ 
+#t 
+{ 1 2 + quit }
+{ 100 }
+if
+print
+}
+exec               % Nested quit
+
+
+
+%%% Input:
+%%% { test_1.cylc } file
+
+%%% Expected Output:
+%%% Error: empty_stack
+%%% Error: datum_not_int
+%%% {1}: unimplemented
+%%% 1
+%%% five: unimplemented
+%%% 30
+%%% Thank you for using CalcYouLater.

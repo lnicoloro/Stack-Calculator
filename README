@@ -1,0 +1,152 @@
+/**********************************************************
+* Project 2: Calc-You-Later
+* CS 15
+* README
+* Louis Nicoloro
+*********************************************************/
+
+Compile/run:
+     - Compile using
+          make CalcYouLater
+     - run executable with 
+          ./CalcYouLater
+            
+
+Program Purpose:
+     The prupose of this program is to function as a Reverse Polish Notation 
+     calculator. The program can handle input from cin in the form of integers,
+     RStrings, or operatotors. The program can also process input from a cylc
+     file if the file name is provided in an RString.
+
+
+Acknowledgements:
+     I referenced previous projects and labs for help with throwing/catching
+     execptions and for implimenting the stack for CaclYouLater. I also used
+     cplusplus.com for help with redirecting errors to a stream for unit tests.
+     I recieved guidance from Umair for the project design and help with
+     visulizing how CalcYouLater processes nested input.
+
+
+Files: 
+
+parser.h
+     Interface for parser function. 
+
+parser.cpp
+     Implimentation of parser function. Function takes a reference to an
+     istream and returns it as an RString. This function parses the istream
+     by whitespace adding each char to a string and uses a stack to store 
+     braces; if "}" is parsed and the stack has "{" on top then it is popped,
+     if the stack is empty the RString is returned, and if stack is not empty
+     when there is nothing left to parse an error is thrown.
+
+DatumStack.h
+     Interface for DatumStack class. Public methods include methods that would
+     be used for a stack (top, pop, constructors, push, etc.). The stack, a
+     vector that contains Datum objects, is kept private to avoid the client
+     disturbing the stack data structure. 
+
+DatumStack.cpp
+     Implimentation of the DatumStack class. Most methods defined for the 
+     DatumStack class rely on existing methods used for vectors. If the
+     function top() or pop() are called on an empty DatumStack, each will 
+     throw an "empty_stack" error.
+
+RPNCalc.h
+     Interface for RPNCalc class. The only public function in this class is
+     the run() function which is necessary for a client to run the RPNCalc
+     class. Since it is uneccisary for the client to have access to any other
+     methods, the added layer of abstraction should prevent any disturbance to
+     the RPNCalc class. The RPNCalc class uses the DatumStack class to store 
+     input on the stack until a command is issued to acess the elements.
+
+RPNCalc.cpp
+     Implimentation of the RPNCalc class. Capabilities of the class include:
+     parsing input from cin and pushing booleans (#t/#f), integers, and 
+     RStrings onto the DatumStack stack, accepting arithmatic operators
+     (+, -, *, etc.) or comparison operators (<, >, ==, etc.) to be used on the
+     top two elements of the stack in the form of Reverse Polish Notation, 
+     and accepting specialized commands such as exec, file, and if which rely
+     on the use of RStrings. The class is able to handle all other input as
+     well without crashing and continuing to accept input.
+
+main.cpp
+     Implimentation of main. In this function the RPNCalc class is initialized
+     and the class method run() is called. This allows user input and calls
+     all the necessary functiond from RPNCalc. Once the run() function exits
+     it prints the exit message.
+
+Makefile
+     This file contains the rules for making the object file for the classes 
+     DatumStack and RPNCalc as well as the rules for making the exicutables
+     CalcYouLater and unit_tests.
+
+unit_tests.cpp
+     This file contains the unit tests used to test the parser function, the 
+     DatumStack class and the RPNCalc class. Tests for the RPNCalc class no 
+     longer function as all the methods of the class were switched to private.
+     Unit tests were written for each method of the DatumStack and RPNCalc
+     class. Each method has a test to ensure output for valid arguments is
+     correct and a test to ensure that the correct message is sent to cerr when
+     invalid arguments are given. 
+
+test_1.cyl
+     This file contains input that was tested on the program using the file
+     command as well as the expected output of the program. Unit tests were not
+     enought to test some edge cases so complex more series of inputs were
+     tested using this exicutable file. Specifically this file tested for
+     nested quit commands in exec/if commands and ensureing the program 
+     continues excepting input after invalid arguments are given.
+
+test_2.cyl
+     This file contains input that was tested on the program using the file
+     command as well as the expected output of the program. Specifically, this
+     file tests a nested quit command in a file command by calling test_3.cylc
+     which calss test_1.cylc. This file also tests for errors with opening 
+     nonexistant files or calling the file command on a non RString. 
+
+test_3.cyl
+     This file contains input that was tested on the program using the file
+     command as well as the expected output of the program. This file is
+     meant only to be called by test_2.cyl to test that a nested quit 
+     command in file commands functions properly.
+
+Data Structures:
+     The main data structure used in this project was a stack. Stacks only
+     allow elements to be pushed to the top and poped from the top, first-in
+     last-out (FILO). A stack was used for this project becuase only the last
+     element of the list would need to be accessed. For example inputing 1 2 +
+     first 1, then 2 would be pushed to the stack, then + would call plus()
+     which pops 2 from the top of the stack, then 1 from the top of the stack.
+     By utilizing a stack for the implimentatino of CalcYouLater it ensures
+     That the cleint wont accidentaly acces elements in the middle of the list
+     and only access the items most recently added to the list at the top of
+     the stack.
+
+
+Testing:
+     Throughout the implimentation of this program unit tests were used to
+     test the functions of DatumStack and RPNCalc class as well as the parser
+     function. For most of the methods there was a test for the correct
+     output from valid input and a test for the correct message to cerr for 
+     invalid input. As each class was implimented the methods were kept public
+     but before being switched to private to increase abstraction. 
+     
+     I believe this is okay as the unit tests worked well for testing each 
+     individual method but were inadequate for testing more complex input while
+     the program is running.
+
+     For testing more complex input a cylc file was used to compare output from
+     my own CalcYouLater program to that of theCalcYouLater program provided to
+     us. The cylc file contains more complex edge cases, such as quit command
+     nested in an if/file/exec command, or nested file commands. As well this 
+     method of testing can test that the program does not crash by providing 
+     multiple invalid arguments as input.
+
+     Additionally valgrind was used to check for memory leaks while running
+     test files such as test_1.cylc and test_2.cylc and input via cin.
+
+
+Time Spent:
+     Approximately 22 hours
+

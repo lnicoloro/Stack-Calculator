@@ -1,0 +1,29 @@
+%%% test_3.cyl
+%%% Louis Nicoloro
+%%% April 2, 2025
+%%%
+%%% Tests for CalcYouLater:
+%%%     Nested quit in file command
+%%%
+%%% Assumes an empty stack
+%%% Assumes test_1.cylc file exists
+%%% Assumes aaa file does not exist
+%%%
+
+
+{ test_1.cylc }    
+file               % Nested Quit
+
+
+
+%%% Input:
+%%% { test_3.cylc } file
+
+%%% Expected Output:
+%%% Error: empty_stack
+%%% Error: datum_not_int
+%%% {1}: unimplemented
+%%% 1
+%%% five: unimplemented
+%%% 30
+%%% Thank you for using CalcYouLater.

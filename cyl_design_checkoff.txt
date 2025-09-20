@@ -1,0 +1,148 @@
+Name: Louis Nicoloro
+utln:        
+
+Answer the questions below, and submit your answers under the
+assignment "CalcYouLater Design Checkoff" on Gradescope.  You must
+sign up for a design checkoff slot with a TA to discuss your provided
+answers (see spec for link).
+
+Unless otherwise specified, your answers below should be *brief*: no
+more than three sentences/question.
+
+        
+1. Are you comfortable using try-catch?  How do you think you would
+   use this in your design for this assignment?
+
+   Lets say my program consists of: 
+
+   funcA() {
+	throw runtime_error() 
+   }
+
+   funcB() {
+       workA()
+       funcA()
+       workB()
+   }
+
+   funcC() {
+       try {
+	    funcB()
+       }
+       catch(runtime_error) {
+	  workC()
+       }
+   }
+
+   I call funcC().  Which of the "work" functions will be called, and
+   in what order?
+
+   Answer:  workA --> runtime_error --> workC
+
+   I have some experience with try catch, mostly with the unit tests. The
+   program is not supposed to crash so there will be a lot of places to 
+   impliement try catch like with runtime error for calling pop on empty Datum
+   class.
+
+
+
+
+2. Run the following example on the reference: 
+
+   ./theCalcYouLater
+   3 { a.txt } + 
+   print 
+
+   What happens after the first command?
+   What happens after the second?
+
+   Answer:  Error: datum_not_int
+            Error: empty_stack
+
+
+3. Extend the previous example.  What happens if I try to perform "+"
+   between a string and an integer?  Which elements are popped off the
+   stack and remain popped off?
+
+   Answer:  str is unimplimented
+            Error: empty_stack
+            Are both the str and int popped (empty stack error)?
+
+4. What does exec do?  What does file do?  What does if do?
+
+   Answer:  exec: top element and processes contents as commands, if not 
+                  rstring throws error (continues excepting input).
+            
+            file: pops top element from stack, if not rstring throws error
+                  (continues excepting input), the contents of the file are
+                  read as commands. Throws error if cant open file (continues 
+                  excepting input).
+               
+            if:   pops the top three rstrings off the stack. If test condition
+                  (3rd from the top) is false, exicutes commands from the first
+                  popped rstring. If test condition is true exicutes commands
+                  from the second popped rstring.
+
+
+5. Consider the if example from the spec: 
+
+   3 4 < 
+   { #t } { #f } if 
+   print 
+
+   Draw the stack after each Datum is processed. 
+
+Answer:  (top) { #f }
+               { #t }   -->   { #t } -->           -->   empty stack
+         (btm) 3 4 <          3 4 <       3 4 < 
+         statement is true so { #t } is printed.
+
+6. How will your program interact with the user? What should happen if your
+   program encounters an error during this interaction?
+
+Answer:  User will either input commands directely through the command line
+         or use rstrings to input commands via a file. The program will print
+         the error to cerr but continue to accept input.
+
+
+7. What classes will you need in your program?  What are the important
+   functions and member variables that those classes will comprise?
+   How will the classes interact (i.e., which classes will be clients
+   of others)?
+
+   What data structures will you use?  It is okay if you use more than
+   three sentences here.  Feel free to provide your answer in list
+   form.
+
+   Answer:  Datum class (which has already been impliemented). DatumStack class
+            which acts as a class, Datum elements can be added and removed from
+            the top, the top element and size of the stack can be looked at,
+            and the stack can be cleared. RPCCalc Class which essentially is
+            how the commands for CalcYouLater are interperated.
+
+            The DatumStack class is a stack, it was implimented with an
+            arraylist as only one side will be accessed.
+            
+
+
+8. There are three sources of input for processing commands: cin,
+   files, and rstrings.  What C++ data type can allow you to write the
+   same code that handles commands from all three of these sources?
+
+   Answer:  istream
+
+
+9. How do you plan to test your program?  What evidence of testing do
+   you plan to submit?
+
+   Answer:  I will be using unit tests like usual as well as a main function
+            that will perform some of the more complex tests.
+
+
+10. What is your timeline for completing this project?  What would you
+    like to have completed, and by which dates?
+
+    Answer: Phase 1 by March 15 (dependant on availability for checkoff)
+            RPNCalc class mostly done by March 22
+            main and program tests by March 30
+            1 week for any changes or bug fixes before April 6

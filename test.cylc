@@ -1,0 +1,32 @@
+dup
+1
+#t
++
+{1}
+5
+dup
+==
+{ 1 }
+{ 100 }
+if                 
+print
+{
+#f
+{ 1 3 + }
+{ five }
+if
+}
+exec
+{ 5 dup * }
+exec
+5
++                  
+print
+{ 
+#t 
+{ 1 2 + quit }
+{ 100 }
+if
+print
+}
+exec
